@@ -10,15 +10,41 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -r tools/requirements.txt
-      - run: python3 tools/import.py --stats
-      - name: Commit updated database
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install Python deps
+        run: pip install -r tools/requirements.txt
+
+      - name: Refresh database
+        run: python3 tools/import.py --stats
+
+      - name: Install Node deps for template generation
+        run: npm install better-sqlite3 yaml
+
+      - name: Copy template generator from CE repo
+        run: |
+          curl -sO https://raw.githubusercontent.com/smashingtags/homelabarr-ce/dev/server/template-generator.js
+          curl -sO https://raw.githubusercontent.com/smashingtags/homelabarr-ce/dev/server/generate-community-templates.js
+
+      - name: Generate community YAML templates
+        run: |
+          rm -rf community/
+          node generate-community-templates.js --db data/unraid-ca.db --out community
+
+      - name: Clean up temp files
+        run: rm -f template-generator.js generate-community-templates.js
+
+      - name: Commit updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/unraid-ca.db
-          git diff --staged --quiet || git commit -m "chore: refresh community apps database [automated]"
+          git add data/unraid-ca.db community/
+          git diff --staged --quiet || git commit -m "chore: refresh community apps database + templates [automated]"
           git push
