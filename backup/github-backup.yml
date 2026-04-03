@@ -6,9 +6,9 @@ services:
     image: lnxd/github-backup
     restart: unless-stopped
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      - PGID=${PGID:-1000}
+      - PUID=${PUID:-1000}
+      - TZ=${TZ:-UTC}
       - TOKEN=1a2b3c4d5e6f71a2b3c4d5e6f71a2b3c4d5e6f7b
       - SCHEDULE=3600
     networks:
