@@ -25,11 +25,13 @@ jobs:
 
       - run: python3 scripts/build-stats.py
 
+      - run: python3 scripts/build-catalog.py
+
       - name: Commit changes
         run: |
-          git diff --quiet index.json STATS.md && exit 0
+          git diff --quiet index.json STATS.md CATALOG.md && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.json STATS.md
+          git add index.json STATS.md CATALOG.md
           git commit -m "chore: rebuild index and stats [skip ci]"
           git push
