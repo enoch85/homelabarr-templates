@@ -28,18 +28,13 @@ def bar(part: int, total: int, width: int = 30) -> str:
 def parse_registry(image: str) -> str:
     if not image:
         return "unknown"
-    if image.startswith("ghcr.io/"):
-        return "ghcr.io"
-    if image.startswith("lscr.io/"):
-        return "lscr.io"
-    if image.startswith("quay.io/"):
-        return "quay.io"
-    if image.startswith("gcr.io/"):
-        return "gcr.io"
-    if image.startswith("registry.gitlab.com/"):
-        return "registry.gitlab.com"
-    # No prefix means Docker Hub
-    return "Docker Hub"
+    # Split on first / to get the registry hostname
+    parts = image.split("/", 1)
+    if len(parts) < 2 or "." not in parts[0]:
+        return "Docker Hub"
+    registry = parts[0]
+    known = {"ghcr.io", "lscr.io", "quay.io", "gcr.io", "registry.gitlab.com"}
+    return registry if registry in known else "Docker Hub"
 
 
 def main():
