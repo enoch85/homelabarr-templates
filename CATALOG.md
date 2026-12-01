@@ -1404,7 +1404,7 @@ Categories: **20**
 | M3u Editor | `ghcr.io/m3ue/m3u-editor:latest` | Bronze | No | No | Community |
 | M3u To Strm | `waazaafr/m3u-to-strm:latest` | Gold | Yes | Yes | Both |
 | Macreplayv2 | `ghcr.io/t4s3rf4c3/macreplay_v2:latest` | Gold | Yes | Yes | Both |
-| Maintainerr | `jorenn92/maintainerr:latest` | Gold | Yes | Yes | Both |
+| Maintainerr | `maintainerr/maintainerr:latest` | Gold | Yes | Yes | Both |
 | Maintainerr Overlay Helperr | `gsariev/maintainerr-overlay-helperr:latest` | Bronze | No | No | Both |
 | Make A Wrapped | `ghcr.io/devmatei/listenbrainz-wrapped:latest` | Gold | Yes | Yes | Both |
 | Mdblistarr | `linaspurinis/mdblistarr:latest` | Gold | Yes | Yes | Both |
